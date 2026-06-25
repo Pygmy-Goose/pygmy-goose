@@ -43,18 +43,10 @@ bool ConvertStructToVariant(ToVariantSourceData &source, ToVariantGlobalResultDa
 
 			if (WRITE_DATA && dictionary_indices.empty()) {
 				// (the owning dictionary copies the key, so temporary strings are safe)
-				if (type.id() == LogicalTypeId::TUPLE) {
-					for (idx_t child_idx = 0; child_idx < children.size(); child_idx++) {
-						auto name = TupleType::GetChildName(child_idx);
-						string_t name_str(name.c_str(), NumericCast<uint32_t>(name.size()));
-						dictionary_indices.push_back(result.GetOrCreateIndex(name_str));
-					}
-				} else {
-					for (idx_t child_idx = 0; child_idx < children.size(); child_idx++) {
-						auto &name = StructType::GetChildName(type, child_idx);
-						string_t name_str(name.c_str(), NumericCast<uint32_t>(name.size()));
-						dictionary_indices.push_back(result.GetOrCreateIndex(name_str));
-					}
+				for (idx_t child_idx = 0; child_idx < children.size(); child_idx++) {
+					auto &name = StructType::GetChildName(type, child_idx);
+					string_t name_str(name.c_str(), NumericCast<uint32_t>(name.size()));
+					dictionary_indices.push_back(result.GetOrCreateIndex(name_str));
 				}
 			}
 
