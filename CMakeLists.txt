@@ -1253,8 +1253,15 @@ function(add_third_party NAME)
                    ${_DUCKDB_PROJECT_BIN_DIR}/third_party/${NAME})
 endfunction()
 
-# this depends on disable_target_warnings so the order matters
-include(${PROJECT_SOURCE_DIR}/extension/extension_build_tools.cmake)
+# Minimal stubs replacing extension/extension_build_tools.cmake (removed with extension/)
+function(link_extension_libraries LIBRARY LINKAGE)
+endfunction()
+function(duckdb_link_deferred_extension_libraries)
+endfunction()
+function(duckdb_link_extensions)
+endfunction()
+function(duckdb_make_native_lto_archive TARGET)
+endfunction()
 
 include(${PROJECT_SOURCE_DIR}/scripts/architecture_flags.cmake)
 
@@ -1374,14 +1381,11 @@ if(PREBUILT_BINARY)
   endforeach()
 
   add_subdirectory(tools)
-  add_subdirectory(extension)
 elseif(BUILD_MAIN_DUCKDB_LIBRARY)
   add_subdirectory(src)
 
   add_subdirectory(tools)
-  add_subdirectory(extension)
 endif()
-duckdb_link_deferred_extension_libraries()
 
 if(NOT EXTENSION_CONFIG_BUILD)
   if(PREBUILT_BINARY)
