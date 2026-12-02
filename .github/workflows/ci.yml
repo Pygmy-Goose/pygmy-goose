@@ -56,6 +56,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then echo "$(pwd -W)/.venv/Scripts" >> "$GITHUB_PATH"; else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; fi
 
       - name: Format Check
+        if: runner.os != 'Windows'
         run: make format-check
 
       - name: Build (Linux and Mac)
