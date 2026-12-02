@@ -1,4 +1,4 @@
-.PHONY: all opt unit clean debug release test unittest allunit benchmark docs doxygen format sqlite smoke runnertests sync_out_of_tree_extensions
+.PHONY: all opt unit clean debug test unittest allunit benchmark docs doxygen format sqlite smoke runnertests
 
 all: release
 opt: release
@@ -477,7 +477,9 @@ endef
 debug: ${EXTENSION_CONFIG_STEP}
 	$(call cmake_build,build/debug,Debug,-DDEBUG_MOVE=1)
 
-release: ${EXTENSION_CONFIG_STEP}
+release: build/release/duckdb
+
+build/release/duckdb: ${EXTENSION_CONFIG_STEP}
 	$(call cmake_build,build/release,Release,${FORCE_WARN_UNUSED_FLAG})
 
 WINDOWS_GENERATOR_PLATFORM ?= x64
