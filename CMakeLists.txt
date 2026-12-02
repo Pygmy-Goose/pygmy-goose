@@ -1263,14 +1263,19 @@ if(${EXPORT_DLL_SYMBOLS})
   add_definitions(-DDUCKDB_BUILD_LIBRARY)
 endif()
 
-# Minimal stubs replacing extension/extension_build_tools.cmake (removed with extension/)
+# Minimal stubs replacing extension/extension_build_tools.cmake (removed with
+# extension/)
 function(link_extension_libraries LIBRARY LINKAGE)
+
 endfunction()
 function(duckdb_link_deferred_extension_libraries)
+
 endfunction()
 function(duckdb_link_extensions)
+
 endfunction()
 function(duckdb_make_native_lto_archive TARGET)
+
 endfunction()
 
 include(${PROJECT_SOURCE_DIR}/scripts/architecture_flags.cmake)
