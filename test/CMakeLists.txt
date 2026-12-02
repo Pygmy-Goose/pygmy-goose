@@ -26,6 +26,7 @@ if(${ENABLE_UNITTEST_CPP_TESTS})
   add_subdirectory(encryption)
 endif()
 add_subdirectory(helpers)
+add_subdirectory(sqlite)
 
 if(NOT WIN32 AND NOT SUN)
   if(${ENABLE_UNITTEST_CPP_TESTS})
