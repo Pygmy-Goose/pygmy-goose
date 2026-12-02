@@ -19,6 +19,7 @@
 #include "duckdb/logging/logger.hpp"
 #include "duckdb/main/attached_database.hpp"
 #include "duckdb/main/capi/extension_api.hpp"
+#include "duckdb_static_extension.h"
 #include "duckdb/main/client_context.hpp"
 #include "duckdb/main/connection_manager.hpp"
 #include "duckdb/main/database_file_opener.hpp"
@@ -30,6 +31,9 @@
 #include "duckdb/main/db_instance_cache.hpp"
 #include "duckdb/main/error_manager.hpp"
 #include "duckdb/main/extension_helper.hpp"
+#include "duckdb/main/extension/extension_loader.hpp"
+#include "duckdb/main/extension_install_info.hpp"
+#include "duckdb/main/extension_manager.hpp"
 #include "duckdb/main/result_set_manager.hpp"
 
 #ifndef DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
@@ -353,6 +357,12 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 	}
 
 	Configure(*config_ptr, database_path);
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	// Core functions live in this repository (there is no extension/ directory). Register them as a
+	// statically linked extension so every database reports them, regardless of which API created it.
+	// Registration is deduplicated, so calling this for every instance is safe.
+	duckdb_register_static_extension(&StaticExtensionDescriber<CoreFunctionsExtension>::Describe);
+#endif
 	// publish what this binary links, unless the config already carries a set handed to us
 	ExtensionHelper::RegisterLinkedExtensions(config);
 	for (auto &linked : config.linked_extensions) {
@@ -412,13 +422,29 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 	}
 
 	LoadExtensionSettings();
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	// Core functions are linked directly into the binary. Load them for every database here (rather
+	// than in the DuckDB constructors) so instances created through any API - including the C API
+	// v2 environment/instance handles, which bypass the DuckDB wrapper - have them available.
+	{
+		auto &extension_manager = ExtensionManager::Get(*this);
+		auto load_info = extension_manager.BeginLoad({"core_functions"});
+		if (load_info) {
+			ExtensionLoader loader(*load_info);
+			CoreFunctionsExtension core_functions;
+			core_functions.Load(loader);
+			loader.FinalizeLoad();
+			ExtensionInstallInfo install_info;
+			install_info.mode = ExtensionInstallMode::STATICALLY_LINKED;
+			install_info.version = core_functions.Version();
+			load_info->FinishLoad(install_info);
+		}
+	}
+#endif
 }
 
 DuckDB::DuckDB(const char *path, DBConfig *new_config) : instance(make_shared_ptr<DatabaseInstance>()) {
 	instance->Initialize(path, new_config);
-#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
-	LoadStaticExtension<CoreFunctionsExtension>();
-#endif
 	instance->db_manager->FinalizeStartup();
 }
 
