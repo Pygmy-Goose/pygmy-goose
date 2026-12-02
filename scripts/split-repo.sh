@@ -36,7 +36,6 @@ git -C "${SPLIT_DIR}/duckdb.git" filter-repo --force \
   --path tools/rpkg/ --invert-paths \
   --path tools/swift/ --invert-paths \
   --path tools/wasm/ --invert-paths \
-  --path tools/cpp/ --invert-paths \
   --path tools/sqllogic/ --invert-paths \
   --path tools/utils/ --invert-paths \
   "$@"
