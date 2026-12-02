@@ -31,9 +31,6 @@
 #include "duckdb/main/db_instance_cache.hpp"
 #include "duckdb/main/error_manager.hpp"
 #include "duckdb/main/extension_helper.hpp"
-#include "duckdb/main/extension/extension_loader.hpp"
-#include "duckdb/main/extension_install_info.hpp"
-#include "duckdb/main/extension_manager.hpp"
 #include "duckdb/main/result_set_manager.hpp"
 
 #ifndef DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
@@ -426,20 +423,7 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 	// Core functions are linked directly into the binary. Load them for every database here (rather
 	// than in the DuckDB constructors) so instances created through any API - including the C API
 	// v2 environment/instance handles, which bypass the DuckDB wrapper - have them available.
-	{
-		auto &extension_manager = ExtensionManager::Get(*this);
-		auto load_info = extension_manager.BeginLoad({"core_functions"});
-		if (load_info) {
-			ExtensionLoader loader(*load_info);
-			CoreFunctionsExtension core_functions;
-			core_functions.Load(loader);
-			loader.FinalizeLoad();
-			ExtensionInstallInfo install_info;
-			install_info.mode = ExtensionInstallMode::STATICALLY_LINKED;
-			install_info.version = core_functions.Version();
-			load_info->FinishLoad(install_info);
-		}
-	}
+	ExtensionHelper::LoadCoreFunctions(*this);
 #endif
 }
 

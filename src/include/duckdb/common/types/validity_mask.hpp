@@ -275,8 +275,14 @@ public:
 		}
 	}
 
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstringop-overflow"
+#endif
 	//! Marks a range of entries in the validity mask as invalid (null)
 	//! This is useful for initialising large masks in parallel.
+	// GCC vectorizes the loops below into memsets whose bounds it cannot prove from count alone
+	// (the caller guarantees capacity). The -Wstringop-overflow warning is a false positive.
 	inline void SetRangeInvalid(const idx_t count, const idx_t begin_entry, const idx_t end_entry) {
 		EnsureWritable();
 		if (count == 0) {
@@ -314,6 +320,9 @@ public:
 		                                       ? ValidityBuffer::MAX_ENTRY
 		                                       : ~static_cast<V>(ValidityBuffer::MAX_ENTRY << (last_entry_bits));
 	}
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 
 	inline bool IsMaskSet() const {
 		if (validity_mask) {
