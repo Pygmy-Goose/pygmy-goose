@@ -95,4 +95,4 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          build/release/test/unittest.exe "~[parquet],~[extension_repo]"
+          make unittest_release T="~[parquet],~[extension_repo]"
