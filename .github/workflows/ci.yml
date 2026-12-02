@@ -49,10 +49,11 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Setup
+        shell: bash
         run: |
           uv venv
-          uv pip install black==24.10.0 clang_format==11.0.1 cmake-format
-          uv pip install --system --break-system-packages typos
+          uv pip install black==24.10.0 clang_format==11.0.1 cmake-format typos
+          if [ "$RUNNER_OS" = "Windows" ]; then echo "$(pwd -W)/.venv/Scripts" >> "$GITHUB_PATH"; else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; fi
 
       - name: Format Check
         run: make format-check
