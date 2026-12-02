@@ -1335,7 +1335,8 @@ public:
 	}
 };
 
-TEST_CASE("Extension downloads without an HTTP client", "[http_transport_manager]") {
+// Requires extension downloads, which are not part of this slim core build.
+TEST_CASE("Extension downloads without an HTTP client", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_no_client");
 	TestDeleteDirectory(extension_directory);
 	DBConfig config;
