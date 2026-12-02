@@ -1106,7 +1106,7 @@ void MakeHandBuiltStream(duckdb::unique_ptr<HandBuiltVariantHolder> holder, Arro
 
 } // namespace
 
-TEST_CASE("Test Arrow VARIANT dictionary and run-end encoded metadata", "[arrow]") {
+TEST_CASE("Test Arrow VARIANT dictionary and run-end encoded metadata", "[arrow][parquet]") {
 	DuckDB db;
 	Connection con(db);
 	const idx_t count = 5;

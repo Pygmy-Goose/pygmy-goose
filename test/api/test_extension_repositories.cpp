@@ -441,7 +441,8 @@ static void StageUserRepoExtension(DatabaseInstance &db, const string &name, con
 	WriteExtensionFile(*fs, fs->JoinPath(dir, name + ".duckdb_extension"), stub.data(), stub.size());
 }
 
-TEST_CASE("Test that a bare load names the user repository an extension is installed from", "[api]") {
+// Requires extension repositories, which are not part of this slim core build.
+TEST_CASE("Test that a bare load names the user repository an extension is installed from", "[api][extension_repo]") {
 	auto repository_directory = TestCreatePath("ext_repo_load_hint");
 	auto extension_directory = TestCreatePath("ext_repo_load_hint_ext");
 

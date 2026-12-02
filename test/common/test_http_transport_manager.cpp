@@ -1392,7 +1392,8 @@ TEST_CASE("HTTP transport manager enforces enable_external_access", "[http_trans
 	}
 }
 
-TEST_CASE("Extension downloads respect enable_external_access", "[http_transport_manager]") {
+// Requires the official extension repositories, which are not part of this slim core build.
+TEST_CASE("Extension downloads respect enable_external_access", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_external_access");
 	TestDeleteDirectory(extension_directory);
 	TestCreateDirectory(extension_directory);

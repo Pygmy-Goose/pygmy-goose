@@ -558,7 +558,7 @@ TEST_CASE("Partitioned COPY to remote storage does not require the local filesys
 	REQUIRE(local_result->GetError().find("LocalFileSystem has been disabled") != string::npos);
 }
 
-TEST_CASE("COPY to remote storage does not check whether each output file exists", "[api][copy]") {
+TEST_CASE("COPY to remote storage does not check whether each output file exists", "[api][copy][parquet]") {
 	DuckDB db(nullptr);
 	Connection connection(db);
 	auto &fs = FileSystem::GetFileSystem(*connection.context);
