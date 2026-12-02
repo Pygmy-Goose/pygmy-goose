@@ -13,6 +13,14 @@
 #include "duckdb/main/client_context.hpp"
 #include "duckdb/main/database.hpp"
 #include "duckdb/main/database_file_opener.hpp"
+#ifndef DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+#define DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED false
+#endif
+
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+#include "core_functions_extension.hpp"
+#endif
+
 #include "duckdb/main/extension.hpp"
 #include "duckdb/main/extension_install_info.hpp"
 #include "duckdb/main/extension_repository_manager.hpp"
@@ -39,6 +47,18 @@ void ExtensionHelper::RegisterLinkedExtensions(DBConfig &config) {
 //! deliberately not generated code: an extension with its own copy of DuckDB links no generated
 //! loader, so a compile-time list would be invisible to it, while the config is data it can read.
 ExtensionLoadResult ExtensionHelper::LoadExtension(DuckDB &db, const std::string &extension) {
+	auto extension_name = ExtensionHelper::GetExtensionName(extension);
+	if (db.instance->ExtensionIsLoaded(extension_name)) {
+		return ExtensionLoadResult::LOADED_EXTENSION;
+	}
+
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	if (extension_name == "core_functions") {
+		db.LoadStaticExtension<CoreFunctionsExtension>();
+		return ExtensionLoadResult::LOADED_EXTENSION;
+	}
+#endif
+
 	auto &config = DBConfig::GetConfig(*db.instance);
 	for (auto &linked : config.linked_extensions) {
 		if (linked.load && StringUtil::CIEquals(linked.name, extension)) {

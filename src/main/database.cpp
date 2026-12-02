@@ -31,6 +31,14 @@
 #include "duckdb/main/error_manager.hpp"
 #include "duckdb/main/extension_helper.hpp"
 #include "duckdb/main/result_set_manager.hpp"
+
+#ifndef DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+#define DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED false
+#endif
+
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+#include "core_functions_extension.hpp"
+#endif
 #include "duckdb/main/secret/secret_manager.hpp"
 #include "duckdb/parallel/task_scheduler.hpp"
 #include "duckdb/parser/parsed_data/attach_info.hpp"
@@ -408,6 +416,9 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 
 DuckDB::DuckDB(const char *path, DBConfig *new_config) : instance(make_shared_ptr<DatabaseInstance>()) {
 	instance->Initialize(path, new_config);
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	LoadStaticExtension<CoreFunctionsExtension>();
+#endif
 	instance->db_manager->FinalizeStartup();
 }
 
