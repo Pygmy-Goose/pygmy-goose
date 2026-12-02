@@ -408,9 +408,6 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 
 DuckDB::DuckDB(const char *path, DBConfig *new_config) : instance(make_shared_ptr<DatabaseInstance>()) {
 	instance->Initialize(path, new_config);
-	if (instance->config.options.load_extensions) {
-		ExtensionHelper::LoadAllExtensions(*this);
-	}
 	instance->db_manager->FinalizeStartup();
 }
 
@@ -421,9 +418,6 @@ shared_ptr<DuckDB> DuckDB::CreateEmpty(DBConfig *config) {
 	auto instance = make_shared_ptr<DatabaseInstance>();
 	instance->InitializeEmpty(config);
 	auto db = make_shared_ptr<DuckDB>(*instance);
-	if (instance->config.options.load_extensions) {
-		ExtensionHelper::LoadAllExtensions(*db);
-	}
 	return db;
 }
 
