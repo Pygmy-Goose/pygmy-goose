@@ -89,10 +89,10 @@ jobs:
       - name: Test (Linux and Mac)
         if: runner.os != 'Windows'
         run: |
-          make unittest_release T="~[parquet],~[extension_repo]"
+          make unittest_release T="~[parquet] ~[extension_repo]"
 
       - name: Test (Windows)
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          make unittest_release T="~[parquet],~[extension_repo]"
+          make unittest_release T="~[parquet] ~[extension_repo]"
