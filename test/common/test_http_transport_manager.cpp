@@ -1241,7 +1241,8 @@ TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transpo
 	TestDeleteDirectory(extension_directory);
 }
 
-TEST_CASE("UPDATE EXTENSIONS does not send an etag to a moved repository", "[http_transport_manager]") {
+// Requires extension repositories, which are not part of this slim core build.
+TEST_CASE("UPDATE EXTENSIONS does not send an etag to a moved repository", "[http_transport_manager][extension_repo]") {
 	static constexpr const char *PUBLIC_KEY =
 	    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt9+KeDkWJa7SiBb7AMdXAPV2qpRunztoC2c7DtRmN9+Lq2YQm4rMQmmAQcwyxTxcK8"
 	    "vwPKOiE4mLMwmQMvTty9tL+buREfvg5KJ+FY3Bv05cZYsf7VuYgUDcw41zSEE5W1thh5PiafcrMn7CPF0jN0oFfVvAHB/fAM0yaZGPKs3WYqnH"

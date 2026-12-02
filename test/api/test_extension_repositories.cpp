@@ -139,7 +139,8 @@ TEST_CASE("Test that forbidding repositories distrusts their keys", "[api]") {
 	REQUIRE_FAIL(con.Query("SET allow_extension_repositories='hosts'"));
 }
 
-TEST_CASE("Test that adding trusted extension repositories must be opted into", "[api]") {
+// Requires user extension repositories, which are not part of this slim core build.
+TEST_CASE("Test that adding trusted extension repositories must be opted into", "[api][extension_repo]") {
 	auto repository_directory = TestCreatePath("extension_repositories_hosts");
 	auto local_prefix = TestCreatePath("extension_repositories_hosts_prefix");
 
