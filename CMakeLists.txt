@@ -1256,6 +1256,13 @@ function(add_third_party NAME)
                    ${_DUCKDB_PROJECT_BIN_DIR}/third_party/${NAME})
 endfunction()
 
+# This is necessary for Windows builds to work correctly, but was a part of
+# extension/extension_build_tools.cmake, which has been removed
+if(${EXPORT_DLL_SYMBOLS})
+  # For Windows DLL export symbols
+  add_definitions(-DDUCKDB_BUILD_LIBRARY)
+endif()
+
 # Minimal stubs replacing extension/extension_build_tools.cmake (removed with extension/)
 function(link_extension_libraries LIBRARY LINKAGE)
 endfunction()
