@@ -481,13 +481,6 @@ int main(int argc_in, char *argv[]) {
 	if (use_stdin || exact_sqllogic_filter || test_config.GetSkipCompiledTests()) {
 		Catch::getMutableRegistryHub().clearTests();
 	}
-	if (use_stdin) {
-		RegisterSqllogictestStdin();
-	} else if (exact_sqllogic_filter) {
-		RegisterSqllogictests(exact_sqllogic_tests);
-	} else {
-		RegisterSqllogictests();
-	}
 	int result = Catch::Session().run(new_argc, new_argv.get());
 
 	std::string failures_summary = FailureSummary::GetFailureSummary();
