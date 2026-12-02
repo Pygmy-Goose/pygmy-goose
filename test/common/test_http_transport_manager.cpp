@@ -1090,7 +1090,8 @@ static string CaptureExceptionMessage(const std::function<void()> &action) {
 	return string();
 }
 
-TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transport_manager]") {
+// Requires extension downloads, which are not part of this slim core build.
+TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_extensions");
 	TestDeleteDirectory(extension_directory);
 	DBConfig config;
