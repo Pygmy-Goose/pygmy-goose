@@ -6,6 +6,11 @@ on:
     branches: [main, master]
   pull_request:
 
+# Cancel superseded runs: a new push to the same branch stops the previous CI run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
