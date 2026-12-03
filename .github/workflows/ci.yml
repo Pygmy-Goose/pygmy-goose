@@ -51,9 +51,10 @@ jobs:
         if: runner.os == 'Windows'
         uses: mozilla-actions/sccache-action@v0.0.6
 
-      - name: Cache sccache (Windows)
+      - name: Restore sccache (Windows)
         if: runner.os == 'Windows'
-        uses: actions/cache@v4
+        id: sccache-restore
+        uses: actions/cache/restore@v4
         with:
           path: ${{ github.workspace }}\.sccache
           key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -61,7 +62,6 @@ jobs:
             sccache-${{ runner.os }}-${{ github.ref }}-
             sccache-${{ runner.os }}-refs/heads/main-
             sccache-${{ runner.os }}-
-          save-always: true
 
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@v7
@@ -98,6 +98,14 @@ jobs:
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do @call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           where cl || (echo vcvars failed to set up MSVC && exit 1)
           make release
+
+      - name: Save sccache (Windows)
+        if: always() && runner.os == 'Windows' && !cancelled() && steps.sccache-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}\.sccache
+          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Test (Linux and Mac)
         if: runner.os != 'Windows'
