@@ -234,7 +234,7 @@ TEST_CASE("Test instance cache canonicalization", "[api][.]") {
 	auto dots = TestCreatePath(fs.JoinPath(fs.JoinPath(".", "."), "instance_cache_canonicalization.db"));
 	equivalent_paths.push_back(dots);
 	// dots that point to a real directory
-	auto test_dir_path = TestDirectoryPath();
+	auto test_dir_path = fs.ConvertSeparators(TestDirectoryPath());
 	auto sep = fs.PathSeparator(test_dir_path);
 	idx_t dir_count = StringUtil::Split(test_dir_path, sep).size();
 	string many_dots_test_path = test_dir_path;
