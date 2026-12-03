@@ -3,7 +3,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, agents]
   pull_request:
 
 # Cancel superseded runs: a new push to the same branch stops the previous CI run.
@@ -70,12 +70,12 @@ jobs:
         shell: bash
         run: |
           uv venv
-          uv pip install black==24.10.0 clang_format==11.0.1 cmake-format typos
+          uv pip install black==26.1.0 clang_format==20.1.7 cmake-format typos
           if [ "$RUNNER_OS" = "Windows" ]; then echo "$(pwd -W)/.venv/Scripts" >> "$GITHUB_PATH"; else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; fi
 
       - name: Format Check
         if: runner.os != 'Windows'
-        run: make format-check
+        run: FORMAT_VENV=.venv make format-check
 
       - name: Build (Linux and Mac)
         if: runner.os != 'Windows'
