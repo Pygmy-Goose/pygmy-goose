@@ -95,4 +95,4 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          make unittest_release T="~[parquet] ~[extension_repo]"
+          python build/release/test/run.py "~[parquet]" "~[extension_repo]"
