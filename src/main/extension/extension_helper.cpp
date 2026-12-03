@@ -23,6 +23,8 @@
 
 #include "duckdb/main/extension.hpp"
 #include "duckdb/main/extension_install_info.hpp"
+#include "duckdb/main/extension_manager.hpp"
+#include "duckdb/main/extension/extension_loader.hpp"
 #include "duckdb/main/extension_repository_manager.hpp"
 #include "duckdb/main/settings.hpp"
 
@@ -46,6 +48,24 @@ void ExtensionHelper::RegisterLinkedExtensions(DBConfig &config) {
 //! Loads an extension that was linked into the binary, via the registry the config carries. This is
 //! deliberately not generated code: an extension with its own copy of DuckDB links no generated
 //! loader, so a compile-time list would be invisible to it, while the config is data it can read.
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+void ExtensionHelper::LoadCoreFunctions(DatabaseInstance &db) {
+	auto &manager = ExtensionManager::Get(db);
+	auto load_info = manager.BeginLoad({"core_functions"});
+	if (!load_info) {
+		return; // already loaded
+	}
+	ExtensionLoader loader(*load_info);
+	CoreFunctionsExtension core_functions;
+	core_functions.Load(loader);
+	loader.FinalizeLoad();
+	ExtensionInstallInfo install_info;
+	install_info.mode = ExtensionInstallMode::STATICALLY_LINKED;
+	install_info.version = core_functions.Version();
+	load_info->FinishLoad(install_info);
+}
+#endif
+
 ExtensionLoadResult ExtensionHelper::LoadExtension(DuckDB &db, const std::string &extension) {
 	auto extension_name = ExtensionHelper::GetExtensionName(extension);
 	if (db.instance->ExtensionIsLoaded(extension_name)) {

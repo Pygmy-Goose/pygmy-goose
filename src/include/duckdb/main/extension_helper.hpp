@@ -116,6 +116,10 @@ class ExtensionHelper {
 public:
 	static void LoadAllExtensions(DuckDB &db);
 	static ExtensionLoadResult LoadExtension(DuckDB &db, const std::string &extension);
+	//! Loads the statically linked core functions into a DatabaseInstance. Unlike LoadExtension this does
+	//! not need a DuckDB wrapper, so it works for instances created through any API (including the C API
+	//! v2 environment/instance handles). No-op when the extension is already loaded.
+	static void LoadCoreFunctions(DatabaseInstance &db);
 	//! Publishes the extensions linked into this binary, as collected by LinkedExtensionRegistry, onto the config
 	static void RegisterLinkedExtensions(DBConfig &config);
 

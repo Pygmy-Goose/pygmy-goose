@@ -19,6 +19,7 @@
 #include "duckdb/logging/logger.hpp"
 #include "duckdb/main/attached_database.hpp"
 #include "duckdb/main/capi/extension_api.hpp"
+#include "duckdb_static_extension.h"
 #include "duckdb/main/client_context.hpp"
 #include "duckdb/main/connection_manager.hpp"
 #include "duckdb/main/database_file_opener.hpp"
@@ -353,6 +354,12 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 	}
 
 	Configure(*config_ptr, database_path);
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	// Core functions live in this repository (there is no extension/ directory). Register them as a
+	// statically linked extension so every database reports them, regardless of which API created it.
+	// Registration is deduplicated, so calling this for every instance is safe.
+	duckdb_register_static_extension(&StaticExtensionDescriber<CoreFunctionsExtension>::Describe);
+#endif
 	// publish what this binary links, unless the config already carries a set handed to us
 	ExtensionHelper::RegisterLinkedExtensions(config);
 	for (auto &linked : config.linked_extensions) {
@@ -412,13 +419,16 @@ void DatabaseInstance::InitializeInstance(const char *database_path, DBConfig *u
 	}
 
 	LoadExtensionSettings();
+#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
+	// Core functions are linked directly into the binary. Load them for every database here (rather
+	// than in the DuckDB constructors) so instances created through any API - including the C API
+	// v2 environment/instance handles, which bypass the DuckDB wrapper - have them available.
+	ExtensionHelper::LoadCoreFunctions(*this);
+#endif
 }
 
 DuckDB::DuckDB(const char *path, DBConfig *new_config) : instance(make_shared_ptr<DatabaseInstance>()) {
 	instance->Initialize(path, new_config);
-#if DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED
-	LoadStaticExtension<CoreFunctionsExtension>();
-#endif
 	instance->db_manager->FinalizeStartup();
 }
 
