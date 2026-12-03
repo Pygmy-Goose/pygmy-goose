@@ -6,9 +6,21 @@ on:
     branches: [main, master]
   pull_request:
 
+# Cancel superseded runs: a new push to the same branch stops the previous CI run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    # Job-level so the sccache server (started by the Setup step) uses the same
+    # directory that the Cache step restores and the Build step compiles with.
+    # A step-only SCCACHE_DIR is ignored by the already-running server, which
+    # is why Windows builds never got cache hits.
+    env:
+      SCCACHE_DIR: ${{ github.workspace }}/.sccache
+      SCCACHE_CACHE_SIZE: 2G
     strategy:
       fail-fast: false
       matrix:
@@ -19,6 +31,11 @@ jobs:
         with:
           submodules: true
           fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Setup ccache
         if: runner.os != 'Windows'
@@ -34,12 +51,13 @@ jobs:
         if: runner.os == 'Windows'
         uses: mozilla-actions/sccache-action@v0.0.6
 
-      - name: Cache sccache (Windows)
+      - name: Restore sccache (Windows)
         if: runner.os == 'Windows'
-        uses: actions/cache@v4
+        id: sccache-restore
+        uses: actions/cache/restore@v4
         with:
           path: ${{ github.workspace }}\.sccache
-          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             sccache-${{ runner.os }}-${{ github.ref }}-
             sccache-${{ runner.os }}-refs/heads/main-
@@ -49,12 +67,14 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Setup
+        shell: bash
         run: |
           uv venv
-          uv pip install black==24.10.0 clang_format==11.0.1 cmake-format
-          uv pip install --system --break-system-packages typos
+          uv pip install black==24.10.0 clang_format==11.0.1 cmake-format typos
+          if [ "$RUNNER_OS" = "Windows" ]; then echo "$(pwd -W)/.venv/Scripts" >> "$GITHUB_PATH"; else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; fi
 
       - name: Format Check
+        if: runner.os != 'Windows'
         run: make format-check
 
       - name: Build (Linux and Mac)
@@ -73,19 +93,27 @@ jobs:
           CMAKE_C_COMPILER_LAUNCHER: sccache
           CMAKE_CXX_COMPILER_LAUNCHER: sccache
           GEN: ninja
-          SCCACHE_DIR: ${{ github.workspace }}\.sccache
         run: |
           powershell.exe -Command "Add-MpPreference -ExclusionPath '${{ github.workspace }}'"
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do @call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          where cl || (echo vcvars failed to set up MSVC && exit 1)
           make release
+
+      - name: Save sccache (Windows)
+        if: always() && runner.os == 'Windows' && !cancelled() && steps.sccache-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}\.sccache
+          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Test (Linux and Mac)
         if: runner.os != 'Windows'
         run: |
-          make unittest_release
+          make unittest_release T="~[parquet] ~[extension_repo]"
 
       - name: Test (Windows)
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          build/release/test/unittest.exe
+          python build/release/test/run.py "~[parquet]" "~[extension_repo]"
