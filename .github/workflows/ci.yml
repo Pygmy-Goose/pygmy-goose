@@ -91,6 +91,15 @@ jobs:
         run: |
           make unittest_release T="~[parquet] ~[extension_repo]"
 
+      - name: Diagnose test binary (Windows, temporary)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          ls -la build/release/test/unittest.exe || echo "MISSING EXE"
+          build/release/test/unittest.exe --help > /dev/null 2>&1 || echo "help exit: $?"
+          build/release/test/unittest.exe --list-tests > /dev/null 2>&1 || echo "list exit: $?"
+          build/release/test/unittest.exe --list-tests "~[parquet]" > /dev/null 2>&1 || echo "list-excluded exit: $?"
+
       - name: Test (Windows)
         if: runner.os == 'Windows'
         shell: bash
