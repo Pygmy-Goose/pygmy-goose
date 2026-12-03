@@ -245,7 +245,7 @@ TEST_CASE("Test ARRAY_AGG with ORDER BY", "[api][array_agg]") {
 	REQUIRE(result->ColumnName(1) == "array_agg(c ORDER BY b)");
 }
 
-TEST_CASE("Issue #9417", "[api][.]") {
+TEST_CASE("Issue #9417", "[api][.][parquet]") {
 	DBConfig config;
 	config.SetOptionByName("allow_unsigned_extensions", true);
 

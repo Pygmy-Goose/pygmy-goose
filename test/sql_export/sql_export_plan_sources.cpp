@@ -224,7 +224,7 @@ TEST_CASE("Logical plan SQL export retains bound source arguments and reopens fi
 }
 
 TEST_CASE("Logical plan SQL export retains consumed file predicates",
-          "[sql_export][logical_plan_sql_export][table_source_sql]") {
+          "[sql_export][logical_plan_sql_export][table_source_sql][parquet]") {
 	DuckDB db(nullptr);
 	Connection connection(db);
 	auto directory = TestCreatePath("sql_export_file_predicates");

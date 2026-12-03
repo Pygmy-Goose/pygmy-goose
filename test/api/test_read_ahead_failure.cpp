@@ -167,7 +167,7 @@ private:
 
 } // namespace
 
-TEST_CASE("Read-ahead reports an async I/O failure instead of hanging or ending the scan early", "[api]") {
+TEST_CASE("Read-ahead reports an async I/O failure instead of hanging or ending the scan early", "[api][parquet]") {
 	DuckDB db(nullptr);
 	Connection con(db);
 	REQUIRE_NO_FAIL(con.Query("SET threads=1"));

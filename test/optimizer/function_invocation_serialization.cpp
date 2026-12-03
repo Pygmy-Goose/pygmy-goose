@@ -429,7 +429,7 @@ TEST_CASE("Nested function qualification survives plan copies", "[serialization]
 	connection.Rollback();
 }
 
-TEST_CASE("Custom scan serialization retains invocation inputs", "[serialization][function_invocation]") {
+TEST_CASE("Custom scan serialization retains invocation inputs", "[serialization][function_invocation][parquet]") {
 	DuckDB db(nullptr);
 	Connection connection(db);
 	auto file = TestCreatePath("retained_scan_arguments.parquet");

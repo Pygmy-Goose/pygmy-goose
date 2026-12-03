@@ -1090,7 +1090,8 @@ static string CaptureExceptionMessage(const std::function<void()> &action) {
 	return string();
 }
 
-TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transport_manager]") {
+// Requires extension downloads, which are not part of this slim core build.
+TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_extensions");
 	TestDeleteDirectory(extension_directory);
 	DBConfig config;
@@ -1241,7 +1242,8 @@ TEST_CASE("Core extension downloads use managed HTTP transports", "[http_transpo
 	TestDeleteDirectory(extension_directory);
 }
 
-TEST_CASE("UPDATE EXTENSIONS does not send an etag to a moved repository", "[http_transport_manager]") {
+// Requires extension repositories, which are not part of this slim core build.
+TEST_CASE("UPDATE EXTENSIONS does not send an etag to a moved repository", "[http_transport_manager][extension_repo]") {
 	static constexpr const char *PUBLIC_KEY =
 	    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt9+KeDkWJa7SiBb7AMdXAPV2qpRunztoC2c7DtRmN9+Lq2YQm4rMQmmAQcwyxTxcK8"
 	    "vwPKOiE4mLMwmQMvTty9tL+buREfvg5KJ+FY3Bv05cZYsf7VuYgUDcw41zSEE5W1thh5PiafcrMn7CPF0jN0oFfVvAHB/fAM0yaZGPKs3WYqnH"
@@ -1334,7 +1336,8 @@ public:
 	}
 };
 
-TEST_CASE("Extension downloads without an HTTP client", "[http_transport_manager]") {
+// Requires extension downloads, which are not part of this slim core build.
+TEST_CASE("Extension downloads without an HTTP client", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_no_client");
 	TestDeleteDirectory(extension_directory);
 	DBConfig config;
@@ -1392,7 +1395,8 @@ TEST_CASE("HTTP transport manager enforces enable_external_access", "[http_trans
 	}
 }
 
-TEST_CASE("Extension downloads respect enable_external_access", "[http_transport_manager]") {
+// Requires the official extension repositories, which are not part of this slim core build.
+TEST_CASE("Extension downloads respect enable_external_access", "[http_transport_manager][extension_repo]") {
 	auto extension_directory = TestCreatePath("http_transport_manager_external_access");
 	TestDeleteDirectory(extension_directory);
 	TestCreateDirectory(extension_directory);

@@ -437,7 +437,7 @@ TEST_CASE("Test TPCH arrow roundtrip", "[arrow][.]") {
 	    ArrowTestHelper::RunArrowComparison(con, "SELECT [lineitem_no_constraint] FROM lineitem_no_constraint;", true));
 }
 
-TEST_CASE("Test Parquet Files round-trip", "[arrow][.]") {
+TEST_CASE("Test Parquet Files round-trip", "[arrow][.][parquet]") {
 	std::vector<std::string> data;
 	// data.emplace_back("data/parquet-testing/7-set.snappy.arrow2.parquet");
 	//	data.emplace_back("data/parquet-testing/adam_genotypes.parquet");
@@ -1106,7 +1106,7 @@ void MakeHandBuiltStream(duckdb::unique_ptr<HandBuiltVariantHolder> holder, Arro
 
 } // namespace
 
-TEST_CASE("Test Arrow VARIANT dictionary and run-end encoded metadata", "[arrow]") {
+TEST_CASE("Test Arrow VARIANT dictionary and run-end encoded metadata", "[arrow][parquet]") {
 	DuckDB db;
 	Connection con(db);
 	const idx_t count = 5;
