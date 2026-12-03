@@ -20,6 +20,7 @@ jobs:
     # is why Windows builds never got cache hits.
     env:
       SCCACHE_DIR: ${{ github.workspace }}/.sccache
+      SCCACHE_CACHE_SIZE: 2G
     strategy:
       fail-fast: false
       matrix:
@@ -55,11 +56,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}\.sccache
-          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             sccache-${{ runner.os }}-${{ github.ref }}-
             sccache-${{ runner.os }}-refs/heads/main-
             sccache-${{ runner.os }}-
+          save-always: true
 
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@v7

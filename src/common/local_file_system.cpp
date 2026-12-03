@@ -157,6 +157,9 @@ static std::wstring NormalizePathAndConvertToUnicode(FileSystem &fs, const strin
 }
 
 bool LocalFileSystem::FileExists(const string &filename, optional_ptr<FileOpener> opener) {
+	if (filename.empty()) {
+		return false;
+	}
 	auto unicode_path = NormalizePathAndConvertToUnicode(*this, filename, opener);
 	const wchar_t *wpath = unicode_path.c_str();
 	struct _stati64 status; // typos:ignore
@@ -166,6 +169,9 @@ bool LocalFileSystem::FileExists(const string &filename, optional_ptr<FileOpener
 	return false;
 }
 bool LocalFileSystem::IsPipe(const string &filename, optional_ptr<FileOpener> opener) {
+	if (filename.empty()) {
+		return false;
+	}
 	auto unicode_path = NormalizePathAndConvertToUnicode(*this, filename, opener);
 	const wchar_t *wpath = unicode_path.c_str();
 	struct _stati64 status; // typos:ignore
@@ -1506,6 +1512,9 @@ static DWORD WindowsGetFileAttributes(const std::wstring &filename) {
 }
 
 bool LocalFileSystem::DirectoryExists(const string &directory, optional_ptr<FileOpener> opener) {
+	if (directory.empty()) {
+		return false;
+	}
 	DWORD attrs = WindowsGetFileAttributes(*this, directory, opener);
 	return (attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY));
 }

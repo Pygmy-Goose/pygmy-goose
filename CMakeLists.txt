@@ -1085,8 +1085,9 @@ else()
   set(CMAKE_CXX_WINDOWS_FLAGS
       "/wd4244 /wd4267 /wd4200 /wd26451 /wd26495 /D_CRT_SECURE_NO_WARNINGS /utf-8 /Zc:strictStrings"
   )
-  # /Zc:strictStrings keeps string literals const-qualified, so overload resolution (e.g. Instance(const string &)
-  # vs the private Instance(void *)) behaves the same as on GCC and Clang.
+  # /Zc:strictStrings keeps string literals const-qualified, so overload
+  # resolution (e.g. Instance(const string &) vs the private Instance(void *))
+  # behaves the same as on GCC and Clang.
   if(TREAT_WARNINGS_AS_ERRORS)
     set(CMAKE_CXX_WINDOWS_FLAGS "${CMAKE_CXX_WINDOWS_FLAGS} /WX")
   endif()
@@ -1094,6 +1095,8 @@ else()
   string(REGEX REPLACE "/W[0-4]" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
   # add to-be-ignored warnings
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${CMAKE_CXX_WINDOWS_FLAGS}")
+  # Match Linux/macOS 8 MiB default stack size (MSVC defaults to 1 MiB).
+  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /STACK:8388608")
 endif()
 
 # todo use CHECK_CXX_COMPILER_FLAG(-fsanitize=address SUPPORTS_SANITIZER) etc.

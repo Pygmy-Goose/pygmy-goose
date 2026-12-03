@@ -6,11 +6,6 @@
 
 using namespace duckdb;
 
-static idx_t GetWALFileSize(FileSystem &fs, const string &path) {
-	auto handle = fs.OpenFile(path, FileFlags::FILE_FLAGS_READ);
-	return fs.GetFileSize(*handle);
-}
-
 static void TruncateWAL(FileSystem &fs, const string &path, idx_t new_size) {
 	auto handle = fs.OpenFile(path, FileFlags::FILE_FLAGS_WRITE);
 	fs.Truncate(*handle, new_size);
@@ -117,18 +112,6 @@ TEST_CASE("Test torn WAL writes followed by successful commits", "[storage][.]")
 	config->options.checkpoint_wal_size = idx_t(-1);
 	config->options.checkpoint_on_shutdown = false;
 	config->options.abort_on_wal_failure = false;
-	idx_t wal_size_one_table;
-	// obtain the size of the WAL when writing one table, and then when writing two tables
-	DeleteDatabase(storage_database);
-	{
-		DuckDB db(storage_database, config.get());
-		Connection con(db);
-		REQUIRE_NO_FAIL(con.Query("CREATE TABLE A (a INTEGER);"));
-		wal_size_one_table = GetWALFileSize(lfs, storage_wal);
-		REQUIRE_NO_FAIL(con.Query("CREATE TABLE B (a INTEGER);"));
-	}
-	DeleteDatabase(storage_database);
-
 	DeleteDatabase(storage_database);
 	{
 		DuckDB db(storage_database, config.get());
@@ -136,7 +119,8 @@ TEST_CASE("Test torn WAL writes followed by successful commits", "[storage][.]")
 		REQUIRE_NO_FAIL(con.Query("CREATE TABLE A (a INTEGER);"));
 		REQUIRE_NO_FAIL(con.Query("CREATE TABLE B (a INTEGER);"));
 	}
-	TruncateWAL(lfs, storage_wal, wal_size_one_table + 17);
+	auto commit_boundaries = GetWALCommitBoundaries(lfs, storage_wal);
+	TruncateWAL(lfs, storage_wal, commit_boundaries.first + 17);
 	{
 		// reload and make sure table A is there, and table B is not there
 		DuckDB db(storage_database, config.get());
