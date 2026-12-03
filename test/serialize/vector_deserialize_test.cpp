@@ -60,26 +60,16 @@ static void WriteListVector(Serializer &serializer, idx_t list_size, const vecto
 TEST_CASE("Deserialize LIST vectors with out-of-range entries", "[serialization]") {
 	auto type = LogicalType::LIST(LogicalType::INTEGER);
 	REQUIRE_NOTHROW(DeserializeVector(type, 2, [&](Serializer &s) { WriteListVector(s, 3, {{0, 1}, {1, 2}}); }));
-	REQUIRE_THROWS_AS(DeserializeVector(type, 1,
-	                                    [&](Serializer &s) {
-		                                    WriteListVector(s, 3, {{2, 2}});
-	                                    }),
+	REQUIRE_THROWS_AS(DeserializeVector(type, 1, [&](Serializer &s) { WriteListVector(s, 3, {{2, 2}}); }),
 	                  SerializationException);
-	REQUIRE_THROWS_AS(DeserializeVector(type, 1,
-	                                    [&](Serializer &s) {
-		                                    WriteListVector(s, 3, {{5, 0}});
-	                                    }),
+	REQUIRE_THROWS_AS(DeserializeVector(type, 1, [&](Serializer &s) { WriteListVector(s, 3, {{5, 0}}); }),
 	                  SerializationException);
-	REQUIRE_THROWS_AS(DeserializeVector(type, 1,
-	                                    [&](Serializer &s) {
-		                                    WriteListVector(s, 3, {{1, NumericLimits<uint64_t>::Maximum()}});
-	                                    }),
-	                  SerializationException);
+	REQUIRE_THROWS_AS(
+	    DeserializeVector(type, 1,
+	                      [&](Serializer &s) { WriteListVector(s, 3, {{1, NumericLimits<uint64_t>::Maximum()}}); }),
+	    SerializationException);
 	// more entries than rows in the vector
-	REQUIRE_THROWS_AS(DeserializeVector(type, 1,
-	                                    [&](Serializer &s) {
-		                                    WriteListVector(s, 3, {{0, 1}, {1, 1}});
-	                                    }),
+	REQUIRE_THROWS_AS(DeserializeVector(type, 1, [&](Serializer &s) { WriteListVector(s, 3, {{0, 1}, {1, 1}}); }),
 	                  SerializationException);
 }
 

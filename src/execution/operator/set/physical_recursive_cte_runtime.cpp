@@ -183,9 +183,9 @@ class RecursiveCTETask : public ExecutorTask, private RecursiveCTETaskMetrics<CO
 public:
 	RecursiveCTETask(Pipeline &pipeline_p, shared_ptr<Event> event_p, PipelineExecutor &executor_p,
 	                 RecursiveCTEState &state_p, RecursiveCTEPipelineMetricType metric_type_p)
-	    : ExecutorTask(pipeline_p.executor, std::move(event_p)), RecursiveCTETaskMetrics<COLLECT_METRICS>(
-	                                                                 state_p, metric_type_p),
-	      pipeline(pipeline_p), pipeline_executor(executor_p) {
+	    : ExecutorTask(pipeline_p.executor, std::move(event_p)),
+	      RecursiveCTETaskMetrics<COLLECT_METRICS>(state_p, metric_type_p), pipeline(pipeline_p),
+	      pipeline_executor(executor_p) {
 	}
 
 	Pipeline &pipeline;

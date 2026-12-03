@@ -49,16 +49,14 @@ class ExtensionSyncTest(unittest.TestCase):
         return sync.parse_cmake_file(config)
 
     def test_quoted_submodule_and_git_arguments(self):
-        extensions = self.parse(
-            '''
+        extensions = self.parse('''
             duckdb_extension_load(avro
                 GIT_URL "https://example.com/avro"
                 GIT_TAG "012345"
                 SUBMODULES "third_party/avro-c"
                 LOAD_TESTS APPLY_PATCHES
             )
-            '''
-        )
+            ''')
         self.assertEqual(
             extensions,
             [
@@ -73,8 +71,7 @@ class ExtensionSyncTest(unittest.TestCase):
         )
 
     def test_comments_and_quoted_command_text_are_ignored(self):
-        extensions = self.parse(
-            '''
+        extensions = self.parse('''
             # duckdb_extension_load(commented GIT_URL unused GIT_TAG unused)
             #[=[
             duckdb_extension_load(block_comment GIT_URL unused GIT_TAG unused)
@@ -85,33 +82,28 @@ class ExtensionSyncTest(unittest.TestCase):
                 GIT_URL "https://example.com/repo#fragment"
                 GIT_TAG main # SUBMODULES ignored APPLY_PATCHES
             )
-            '''
-        )
+            ''')
         self.assertEqual([ext['name'] for ext in extensions], ['active'])
         self.assertEqual(extensions[0]['git_url'], 'https://example.com/repo#fragment')
         self.assertEqual(extensions[0]['submodules'], [])
         self.assertFalse(extensions[0]['apply_patches'])
 
     def test_submodule_lists_spaces_and_parentheses(self):
-        extensions = self.parse(
-            r'''
+        extensions = self.parse(r'''
             duckdb_extension_load(avro GIT_URL url GIT_TAG revision
                 SUBMODULES "third_party/avro-c;path with spaces" "path(with)parens" escaped\ path
                 DONT_LINK LOAD_TESTS)
-            '''
-        )
+            ''')
         self.assertEqual(
             extensions[0]['submodules'],
             ['third_party/avro-c', 'path with spaces', 'path(with)parens', 'escaped path'],
         )
 
     def test_empty_and_bracket_submodules(self):
-        extensions = self.parse(
-            '''
+        extensions = self.parse('''
             duckdb_extension_load(empty GIT_URL url GIT_TAG revision SUBMODULES "")
             duckdb_extension_load(bracket GIT_URL url GIT_TAG revision SUBMODULES [=[path with spaces]=])
-            '''
-        )
+            ''')
         self.assertEqual(extensions[0]['submodules'], [])
         self.assertEqual(extensions[1]['submodules'], ['path with spaces'])
 
@@ -120,13 +112,11 @@ class ExtensionSyncTest(unittest.TestCase):
         included_dir.mkdir()
         (included_dir / 'active.cmake').write_text('duckdb_extension_load(active GIT_URL url GIT_TAG revision)')
         (included_dir / 'ignored.cmake').write_text('duckdb_extension_load(ignored GIT_URL url GIT_TAG revision)')
-        extensions = self.parse(
-            '''
+        extensions = self.parse('''
             duckdb_extension_load(first GIT_URL url GIT_TAG revision)
             # include("${EXTENSION_CONFIG_BASE_DIR}/ignored.cmake")
             include("${EXTENSION_CONFIG_BASE_DIR}/active.cmake")
-            '''
-        )
+            ''')
         self.assertEqual([ext['name'] for ext in extensions], ['first', 'active'])
 
     def test_in_tree_extensions_are_ignored(self):
@@ -191,13 +181,11 @@ class ExtensionSyncTest(unittest.TestCase):
     def test_project_local_and_disabled_extensions_prevent_default_cloning(self):
         self.make_named_configs()
         config = self.root / 'project.cmake'
-        config.write_text(
-            '''
+        config.write_text('''
             duckdb_extension_load(httpfs SOURCE_DIR /local/httpfs)
             duckdb_extension_load(avro DONT_BUILD GIT_URL unused GIT_TAG unused)
             duckdb_extension_load(httpfs GIT_URL unused GIT_TAG unused)
-            '''
-        )
+            ''')
         self.assertEqual(sync.collect_extensions(self.root, 'httpfs;avro', str(config)), {})
 
     def test_custom_config_directory_from_environment_and_argument(self):
@@ -459,16 +447,14 @@ class ExtensionSyncTest(unittest.TestCase):
         patch_dir = self.root / '.github' / 'patches' / 'extensions' / 'example'
         patch_dir.mkdir(parents=True)
         patch_file = patch_dir / patch_name
-        patch_file.write_text(
-            '''diff --git a/third_party/library/source.txt b/third_party/library/source.txt
+        patch_file.write_text('''diff --git a/third_party/library/source.txt b/third_party/library/source.txt
 index 4b48dee..92efc5d 100644
 --- a/third_party/library/source.txt
 +++ b/third_party/library/source.txt
 @@ -1 +1 @@
 -original
 +patched
-'''
-        )
+''')
         descriptor = self.parse(
             f'duckdb_extension_load(example GIT_URL "{extension}" GIT_TAG "{revision}" '
             'SUBMODULES "third_party/library" APPLY_PATCHES)'

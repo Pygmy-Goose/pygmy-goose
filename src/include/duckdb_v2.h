@@ -228,7 +228,7 @@ typedef struct duckdb_v2_opaque duckdb_v2_opaque;
  */
 typedef struct _duckdb_v2_environment {
 	void *internal_ptr;
-} * duckdb_v2_environment_handle;
+} *duckdb_v2_environment_handle;
 
 /*!
  * An opaque, owned handle to a DuckDB database instance: a buffer pool, a scheduler, a set of GLOBAL settings, and the
@@ -238,7 +238,7 @@ typedef struct _duckdb_v2_environment {
  */
 typedef struct _duckdb_v2_instance {
 	void *internal_ptr;
-} * duckdb_v2_instance_handle;
+} *duckdb_v2_instance_handle;
 
 /*!
  * An opaque, owned handle to a DuckDB connection: a session on a database instance with its own LOCAL settings and
@@ -246,7 +246,7 @@ typedef struct _duckdb_v2_instance {
  */
 typedef struct _duckdb_v2_connection {
 	void *internal_ptr;
-} * duckdb_v2_connection_handle;
+} *duckdb_v2_connection_handle;
 
 /*!
  * A borrowed handle to the scope config options are read from and written at. Taken from an instance
@@ -257,7 +257,7 @@ typedef struct _duckdb_v2_connection {
  */
 typedef struct _duckdb_v2_config {
 	void *internal_ptr;
-} * duckdb_v2_config_handle;
+} *duckdb_v2_config_handle;
 
 /*!
  * An opaque, owned, read-only descriptor of a single config option as registered on an instance: its canonical name,
@@ -267,12 +267,12 @@ typedef struct _duckdb_v2_config {
  */
 typedef struct _duckdb_v2_option {
 	void *internal_ptr;
-} * duckdb_v2_option_handle;
+} *duckdb_v2_option_handle;
 
 //! Opaque detail for a failed call; destroy with `duckdb_v2_error_info_destroy()`.
 typedef struct _duckdb_v2_error_info {
 	void *internal_ptr;
-} * duckdb_v2_error_info_handle;
+} *duckdb_v2_error_info_handle;
 
 /*!
  * An opaque, owned handle to a logical type. Carries a type id plus any kind-specific metadata: decimal width and
@@ -282,7 +282,7 @@ typedef struct _duckdb_v2_error_info {
  */
 typedef struct _duckdb_v2_logical_type {
 	void *internal_ptr;
-} * duckdb_v2_logical_type_handle;
+} *duckdb_v2_logical_type_handle;
 
 /*!
  * An opaque, owned handle to a single SQL value: a logical type plus a typed payload. Always destroy via
@@ -293,7 +293,7 @@ typedef struct _duckdb_v2_logical_type {
  */
 typedef struct _duckdb_v2_value {
 	void *internal_ptr;
-} * duckdb_v2_value_handle;
+} *duckdb_v2_value_handle;
 
 /*!
  * An opaque, owned handle to the streaming result of a query. Carries the schema (column names and logical types), the
@@ -309,7 +309,7 @@ typedef struct _duckdb_v2_value {
  */
 typedef struct _duckdb_v2_result {
 	void *internal_ptr;
-} * duckdb_v2_result_handle;
+} *duckdb_v2_result_handle;
 
 /*!
  * An opaque, owned handle to a data chunk: a set of vectors of equal logical length plus a cardinality (row count).
@@ -319,7 +319,7 @@ typedef struct _duckdb_v2_result {
  */
 typedef struct _duckdb_v2_data_chunk {
 	void *internal_ptr;
-} * duckdb_v2_data_chunk_handle;
+} *duckdb_v2_data_chunk_handle;
 
 /*!
  * A borrowed handle to a vector within a data chunk, carrying a part of a column's values. Vectors are always borrowed
@@ -327,7 +327,7 @@ typedef struct _duckdb_v2_data_chunk {
  */
 typedef struct _duckdb_v2_vector {
 	void *internal_ptr;
-} * duckdb_v2_vector_handle;
+} *duckdb_v2_vector_handle;
 
 /*!
  * A borrowed handle to a "arena allocator".
@@ -338,7 +338,7 @@ typedef struct _duckdb_v2_vector {
  */
 typedef struct _duckdb_v2_arena {
 	void *internal_ptr;
-} * duckdb_v2_arena_handle;
+} *duckdb_v2_arena_handle;
 
 /*!
  * A borrowed handle to a client context: a connection seen from inside DuckDB. Handed out within DuckDB-managed scopes
@@ -349,7 +349,7 @@ typedef struct _duckdb_v2_arena {
  */
 typedef struct _duckdb_v2_context {
 	void *internal_ptr;
-} * duckdb_v2_context_handle;
+} *duckdb_v2_context_handle;
 
 /*!
  * A borrowed handle to the scope values, types, data chunks and column data collections are created in. Taken from an
@@ -361,7 +361,7 @@ typedef struct _duckdb_v2_context {
  */
 typedef struct _duckdb_v2_factory {
 	void *internal_ptr;
-} * duckdb_v2_factory_handle;
+} *duckdb_v2_factory_handle;
 
 /*!
  * An entry in a selection-vector.
@@ -863,7 +863,7 @@ typedef enum DUCKDB_V2_CAST_MODE {
  */
 typedef struct _duckdb_v2_cast_function {
 	void *internal_ptr;
-} * duckdb_v2_cast_function_handle;
+} *duckdb_v2_cast_function_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a cast function during the execution "exec" phase. The "exec"
@@ -872,7 +872,7 @@ typedef struct _duckdb_v2_cast_function {
  */
 typedef struct _duckdb_v2_cast_function_exec_info {
 	void *internal_ptr;
-} * duckdb_v2_cast_function_exec_info_handle;
+} *duckdb_v2_cast_function_exec_info_handle;
 
 /* --- Constants for cast --- */
 
@@ -1209,7 +1209,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_cast_function_destroy(duckdb_v2_cast_func
  */
 typedef struct _duckdb_v2_column_data_collection {
 	void *internal_ptr;
-} * duckdb_v2_column_data_collection_handle;
+} *duckdb_v2_column_data_collection_handle;
 
 /*!
  * Opaque state handle for shared state across multiple threads scanning a column data collection. This is used to
@@ -1218,7 +1218,7 @@ typedef struct _duckdb_v2_column_data_collection {
  */
 typedef struct _duckdb_v2_column_data_collection_shared_scan_state {
 	void *internal_ptr;
-} * duckdb_v2_column_data_collection_shared_scan_state_handle;
+} *duckdb_v2_column_data_collection_shared_scan_state_handle;
 
 /*!
  * Opaque state handle for local state while scanning a column data collection. This is used to track progress and any
@@ -1228,7 +1228,7 @@ typedef struct _duckdb_v2_column_data_collection_shared_scan_state {
  */
 typedef struct _duckdb_v2_column_data_collection_worker_scan_state {
 	void *internal_ptr;
-} * duckdb_v2_column_data_collection_worker_scan_state_handle;
+} *duckdb_v2_column_data_collection_worker_scan_state_handle;
 
 /*!
  * Opaque state handle for appending to a column data collection. This is used to track progress and any other state
@@ -1236,7 +1236,7 @@ typedef struct _duckdb_v2_column_data_collection_worker_scan_state {
  */
 typedef struct _duckdb_v2_column_data_collection_append_state {
 	void *internal_ptr;
-} * duckdb_v2_column_data_collection_append_state_handle;
+} *duckdb_v2_column_data_collection_append_state_handle;
 
 /* --- Constants for column_data_collection --- */
 
@@ -2068,7 +2068,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_connection_progress_get(duckdb_v2_connect
  */
 typedef struct _duckdb_v2_custom_type {
 	void *internal_ptr;
-} * duckdb_v2_custom_type_handle;
+} *duckdb_v2_custom_type_handle;
 
 /* --- Constants for custom type --- */
 
@@ -2786,7 +2786,7 @@ typedef enum DUCKDB_V2_FILE_FLAG {
  */
 typedef struct _duckdb_v2_file_system {
 	void *internal_ptr;
-} * duckdb_v2_file_system_handle;
+} *duckdb_v2_file_system_handle;
 
 /*!
  * An owned opaque handle to the options a file is opened with. Created with `duckdb_v2_file_open_options_create()`,
@@ -2796,7 +2796,7 @@ typedef struct _duckdb_v2_file_system {
  */
 typedef struct _duckdb_v2_file_open_options {
 	void *internal_ptr;
-} * duckdb_v2_file_open_options_handle;
+} *duckdb_v2_file_open_options_handle;
 
 /*!
  * An owned opaque handle to an open file, produced by `duckdb_v2_file_system_open()` and destroyed with
@@ -2805,7 +2805,7 @@ typedef struct _duckdb_v2_file_open_options {
  */
 typedef struct _duckdb_v2_file {
 	void *internal_ptr;
-} * duckdb_v2_file_handle;
+} *duckdb_v2_file_handle;
 
 /* --- Constants for file system --- */
 
@@ -3395,7 +3395,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_file_destroy(duckdb_v2_file_handle *file)
  */
 typedef struct _duckdb_v2_function_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_function_bind_info_handle;
+} *duckdb_v2_function_bind_info_handle;
 
 /* --- Constants for function --- */
 
@@ -3588,7 +3588,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_function_bind_get_arg_index(duckdb_v2_fun
  */
 typedef struct _duckdb_v2_function_docs {
 	void *internal_ptr;
-} * duckdb_v2_function_docs_handle;
+} *duckdb_v2_function_docs_handle;
 
 /* --- Constants for function docs --- */
 
@@ -3705,7 +3705,7 @@ typedef enum DUCKDB_V2_FUNCTION_PARAMETER_KIND {
 //! An opaque handle to a function signature. Carries the function's parameters and return type.
 typedef struct _duckdb_v2_function_signature {
 	void *internal_ptr;
-} * duckdb_v2_function_signature_handle;
+} *duckdb_v2_function_signature_handle;
 
 /* --- Constants for function signature --- */
 
@@ -3834,7 +3834,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_identifier_render_quoted(const duckdb_v2_
  */
 typedef struct _duckdb_v2_attach_options {
 	void *internal_ptr;
-} * duckdb_v2_attach_options_handle;
+} *duckdb_v2_attach_options_handle;
 
 /* --- Constants for instance --- */
 
@@ -4219,7 +4219,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_connection_log(duckdb_v2_connection_handl
  */
 typedef struct _duckdb_v2_qname {
 	void *internal_ptr;
-} * duckdb_v2_qname_handle;
+} *duckdb_v2_qname_handle;
 
 /* --- Constants for qname --- */
 
@@ -4424,7 +4424,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_qname_destroy(duckdb_v2_qname_handle *nam
  */
 typedef struct _duckdb_v2_query_metrics {
 	void *internal_ptr;
-} * duckdb_v2_query_metrics_handle;
+} *duckdb_v2_query_metrics_handle;
 
 /*!
  * A borrowed opaque handle to one node of a query metrics snapshot, valid for as long as the snapshot is. Read its name
@@ -4433,7 +4433,7 @@ typedef struct _duckdb_v2_query_metrics {
  */
 typedef struct _duckdb_v2_query_metrics_node {
 	void *internal_ptr;
-} * duckdb_v2_query_metrics_node_handle;
+} *duckdb_v2_query_metrics_node_handle;
 
 /* --- Constants for query metrics --- */
 
@@ -4680,7 +4680,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_query_metrics_destroy(duckdb_v2_query_met
  */
 typedef struct _duckdb_v2_schema {
 	void *internal_ptr;
-} * duckdb_v2_schema_handle;
+} *duckdb_v2_schema_handle;
 
 /* --- Constants for schema --- */
 
@@ -4765,7 +4765,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_schema_destroy(duckdb_v2_schema_handle *s
  */
 typedef struct _duckdb_v2_stats {
 	void *internal_ptr;
-} * duckdb_v2_stats_handle;
+} *duckdb_v2_stats_handle;
 
 /* --- Constants for stats --- */
 
@@ -4894,7 +4894,7 @@ typedef enum DUCKDB_V2_TOKEN_TYPE {
 //! An opaque, owned handle to an iterator over the tokens of a SQL string, produced by tokenize_sql.
 typedef struct _duckdb_v2_token_iterator {
 	void *internal_ptr;
-} * duckdb_v2_token_iterator_handle;
+} *duckdb_v2_token_iterator_handle;
 
 /* --- Constants for tokenizer --- */
 
@@ -5008,7 +5008,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_token_iterator_destroy(duckdb_v2_token_it
  */
 typedef struct _duckdb_v2_aggregate_function {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_handle;
+} *duckdb_v2_aggregate_function_handle;
 
 /*!
  * A borrowed opaque handle to the result of an aggregate function's "bind" phase. The "bind" callback receives this
@@ -5017,7 +5017,7 @@ typedef struct _duckdb_v2_aggregate_function {
  */
 typedef struct _duckdb_v2_aggregate_function_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_bind_info_handle;
+} *duckdb_v2_aggregate_function_bind_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the "stats" phase of query
@@ -5026,7 +5026,7 @@ typedef struct _duckdb_v2_aggregate_function_bind_info {
  */
 typedef struct _duckdb_v2_aggregate_function_stats_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_stats_info_handle;
+} *duckdb_v2_aggregate_function_stats_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the state sizing "size" phase. The
@@ -5034,7 +5034,7 @@ typedef struct _duckdb_v2_aggregate_function_stats_info {
  */
 typedef struct _duckdb_v2_aggregate_function_size_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_size_info_handle;
+} *duckdb_v2_aggregate_function_size_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the state initialization "init"
@@ -5043,7 +5043,7 @@ typedef struct _duckdb_v2_aggregate_function_size_info {
  */
 typedef struct _duckdb_v2_aggregate_function_init_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_init_info_handle;
+} *duckdb_v2_aggregate_function_init_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the "update" phase. The "update"
@@ -5052,7 +5052,7 @@ typedef struct _duckdb_v2_aggregate_function_init_info {
  */
 typedef struct _duckdb_v2_aggregate_function_update_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_update_info_handle;
+} *duckdb_v2_aggregate_function_update_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the "combine" phase. The "combine"
@@ -5060,7 +5060,7 @@ typedef struct _duckdb_v2_aggregate_function_update_info {
  */
 typedef struct _duckdb_v2_aggregate_function_combine_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_combine_info_handle;
+} *duckdb_v2_aggregate_function_combine_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the "finalize" phase. The
@@ -5069,7 +5069,7 @@ typedef struct _duckdb_v2_aggregate_function_combine_info {
  */
 typedef struct _duckdb_v2_aggregate_function_finalize_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_finalize_info_handle;
+} *duckdb_v2_aggregate_function_finalize_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to an aggregate function during the state destruction "destroy"
@@ -5078,7 +5078,7 @@ typedef struct _duckdb_v2_aggregate_function_finalize_info {
  */
 typedef struct _duckdb_v2_aggregate_function_destroy_info {
 	void *internal_ptr;
-} * duckdb_v2_aggregate_function_destroy_info_handle;
+} *duckdb_v2_aggregate_function_destroy_info_handle;
 
 /* --- Constants for aggregate --- */
 
@@ -6134,7 +6134,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_aggregate_function_destroy(duckdb_v2_aggr
  */
 typedef struct _duckdb_v2_table_description {
 	void *internal_ptr;
-} * duckdb_v2_table_description_handle;
+} *duckdb_v2_table_description_handle;
 
 /*!
  * An owned snapshot of one column of a described table: its name, type, and catalog facts. Obtain with
@@ -6144,7 +6144,7 @@ typedef struct _duckdb_v2_table_description {
  */
 typedef struct _duckdb_v2_column_description {
 	void *internal_ptr;
-} * duckdb_v2_column_description_handle;
+} *duckdb_v2_column_description_handle;
 
 /* --- Constants for catalog --- */
 
@@ -6397,7 +6397,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_column_description_destroy(duckdb_v2_colu
  */
 typedef struct _duckdb_v2_copy_function {
 	void *internal_ptr;
-} * duckdb_v2_copy_function_handle;
+} *duckdb_v2_copy_function_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the query preparation "bind" phase of a
@@ -6406,7 +6406,7 @@ typedef struct _duckdb_v2_copy_function {
  */
 typedef struct _duckdb_v2_copy_to_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_bind_info_handle;
+} *duckdb_v2_copy_to_bind_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the "batch size" phase of a `COPY ...
@@ -6415,7 +6415,7 @@ typedef struct _duckdb_v2_copy_to_bind_info {
  */
 typedef struct _duckdb_v2_copy_to_batch_size_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_batch_size_info_handle;
+} *duckdb_v2_copy_to_batch_size_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the per-file "init" phase of a `COPY ...
@@ -6424,7 +6424,7 @@ typedef struct _duckdb_v2_copy_to_batch_size_info {
  */
 typedef struct _duckdb_v2_copy_to_init_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_init_info_handle;
+} *duckdb_v2_copy_to_init_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the "batch" phase of a `COPY ... TO`
@@ -6433,7 +6433,7 @@ typedef struct _duckdb_v2_copy_to_init_info {
  */
 typedef struct _duckdb_v2_copy_to_batch_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_batch_info_handle;
+} *duckdb_v2_copy_to_batch_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the "flush" phase of a `COPY ... TO`
@@ -6442,7 +6442,7 @@ typedef struct _duckdb_v2_copy_to_batch_info {
  */
 typedef struct _duckdb_v2_copy_to_flush_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_flush_info_handle;
+} *duckdb_v2_copy_to_flush_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the per-file "finalize" phase of a `COPY
@@ -6451,7 +6451,7 @@ typedef struct _duckdb_v2_copy_to_flush_info {
  */
 typedef struct _duckdb_v2_copy_to_finalize_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_finalize_info_handle;
+} *duckdb_v2_copy_to_finalize_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function when a `COPY ... TO` statement reports
@@ -6460,7 +6460,7 @@ typedef struct _duckdb_v2_copy_to_finalize_info {
  */
 typedef struct _duckdb_v2_copy_to_statistics_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_to_statistics_info_handle;
+} *duckdb_v2_copy_to_statistics_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the query preparation "bind" phase of a
@@ -6470,7 +6470,7 @@ typedef struct _duckdb_v2_copy_to_statistics_info {
  */
 typedef struct _duckdb_v2_copy_from_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_from_bind_info_handle;
+} *duckdb_v2_copy_from_bind_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the global state initialization "init
@@ -6479,7 +6479,7 @@ typedef struct _duckdb_v2_copy_from_bind_info {
  */
 typedef struct _duckdb_v2_copy_from_init_global_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_from_init_global_info_handle;
+} *duckdb_v2_copy_from_init_global_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the local state initialization "init
@@ -6488,7 +6488,7 @@ typedef struct _duckdb_v2_copy_from_init_global_info {
  */
 typedef struct _duckdb_v2_copy_from_init_local_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_from_init_local_info_handle;
+} *duckdb_v2_copy_from_init_local_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the execution "exec" phase of a `COPY
@@ -6497,7 +6497,7 @@ typedef struct _duckdb_v2_copy_from_init_local_info {
  */
 typedef struct _duckdb_v2_copy_from_exec_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_from_exec_info_handle;
+} *duckdb_v2_copy_from_exec_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a copy function during the "progress" phase of a `COPY ...
@@ -6505,7 +6505,7 @@ typedef struct _duckdb_v2_copy_from_exec_info {
  */
 typedef struct _duckdb_v2_copy_from_progress_info {
 	void *internal_ptr;
-} * duckdb_v2_copy_from_progress_info_handle;
+} *duckdb_v2_copy_from_progress_info_handle;
 
 /* --- Constants for copy --- */
 
@@ -8167,7 +8167,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_copy_to_statistics_set_file_size(duckdb_v
  */
 typedef struct _duckdb_v2_custom_option {
 	void *internal_ptr;
-} * duckdb_v2_custom_option_handle;
+} *duckdb_v2_custom_option_handle;
 
 /*!
  * A borrowed opaque handle to an update of a custom option, received by its update callback. It gives access to the new
@@ -8175,7 +8175,7 @@ typedef struct _duckdb_v2_custom_option {
  */
 typedef struct _duckdb_v2_custom_option_update_info {
 	void *internal_ptr;
-} * duckdb_v2_custom_option_update_info_handle;
+} *duckdb_v2_custom_option_update_info_handle;
 
 /* --- Constants for custom_option --- */
 
@@ -8647,7 +8647,7 @@ typedef enum DUCKDB_V2_EXPRESSION_TYPE {
  */
 typedef struct _duckdb_v2_expression {
 	void *internal_ptr;
-} * duckdb_v2_expression_handle;
+} *duckdb_v2_expression_handle;
 
 /* --- Constants for expression --- */
 
@@ -8881,7 +8881,7 @@ typedef enum DUCKDB_V2_LOG_SCOPE {
  */
 typedef struct _duckdb_v2_log_sink {
 	void *internal_ptr;
-} * duckdb_v2_log_sink_handle;
+} *duckdb_v2_log_sink_handle;
 
 /*!
  * A borrowed opaque handle to the context of a log entry, received by a log sink's write callback next to the entry
@@ -8890,7 +8890,7 @@ typedef struct _duckdb_v2_log_sink {
  */
 typedef struct _duckdb_v2_log_sink_write_info {
 	void *internal_ptr;
-} * duckdb_v2_log_sink_write_info_handle;
+} *duckdb_v2_log_sink_write_info_handle;
 
 /*!
  * A borrowed opaque handle received by a log sink's flush callback, and valid only for the duration of that call. It
@@ -8898,7 +8898,7 @@ typedef struct _duckdb_v2_log_sink_write_info {
  */
 typedef struct _duckdb_v2_log_sink_flush_info {
 	void *internal_ptr;
-} * duckdb_v2_log_sink_flush_info_handle;
+} *duckdb_v2_log_sink_flush_info_handle;
 
 /* --- Constants for log sink --- */
 
@@ -9669,7 +9669,7 @@ typedef enum DUCKDB_V2_MACRO_FUNCTION_TYPE {
  */
 typedef struct _duckdb_v2_macro_function {
 	void *internal_ptr;
-} * duckdb_v2_macro_function_handle;
+} *duckdb_v2_macro_function_handle;
 
 /* --- Constants for macro --- */
 
@@ -9856,7 +9856,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_macro_function_destroy(duckdb_v2_macro_fu
  */
 typedef struct _duckdb_v2_pragma_function {
 	void *internal_ptr;
-} * duckdb_v2_pragma_function_handle;
+} *duckdb_v2_pragma_function_handle;
 
 /*!
  * A borrowed opaque handle to the result of a pragma function's "query" callback. The query callback receives this
@@ -9865,7 +9865,7 @@ typedef struct _duckdb_v2_pragma_function {
  */
 typedef struct _duckdb_v2_pragma_function_query_info {
 	void *internal_ptr;
-} * duckdb_v2_pragma_function_query_info_handle;
+} *duckdb_v2_pragma_function_query_info_handle;
 
 /* --- Constants for pragma --- */
 
@@ -10146,7 +10146,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_pragma_function_destroy(duckdb_v2_pragma_
  */
 typedef struct _duckdb_v2_replacement_scan {
 	void *internal_ptr;
-} * duckdb_v2_replacement_scan_handle;
+} *duckdb_v2_replacement_scan_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a replacement scan when the binder consults it. The callback
@@ -10155,7 +10155,7 @@ typedef struct _duckdb_v2_replacement_scan {
  */
 typedef struct _duckdb_v2_replacement_scan_info {
 	void *internal_ptr;
-} * duckdb_v2_replacement_scan_info_handle;
+} *duckdb_v2_replacement_scan_info_handle;
 
 /* --- Constants for replacement scan --- */
 
@@ -10559,7 +10559,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_replacement_scan_destroy(duckdb_v2_replac
  */
 typedef struct _duckdb_v2_scalar_function {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_handle;
+} *duckdb_v2_scalar_function_handle;
 
 /*!
  * A borrowed opaque handle to the result of a scalar function's "resolve types" phase. The "resolve types" callback
@@ -10568,7 +10568,7 @@ typedef struct _duckdb_v2_scalar_function {
  */
 typedef struct _duckdb_v2_scalar_function_resolve_types_info {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_resolve_types_info_handle;
+} *duckdb_v2_scalar_function_resolve_types_info_handle;
 
 /*!
  * A borrowed opaque handle to the result of a scalar function's "bind" phase. The "bind" callback receives this handle
@@ -10577,7 +10577,7 @@ typedef struct _duckdb_v2_scalar_function_resolve_types_info {
  */
 typedef struct _duckdb_v2_scalar_function_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_bind_info_handle;
+} *duckdb_v2_scalar_function_bind_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a scalar function during the local state initialization "init"
@@ -10586,7 +10586,7 @@ typedef struct _duckdb_v2_scalar_function_bind_info {
  */
 typedef struct _duckdb_v2_scalar_function_init_info {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_init_info_handle;
+} *duckdb_v2_scalar_function_init_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a scalar function during the execution "exec" phase. The "exec"
@@ -10595,7 +10595,7 @@ typedef struct _duckdb_v2_scalar_function_init_info {
  */
 typedef struct _duckdb_v2_scalar_function_exec_info {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_exec_info_handle;
+} *duckdb_v2_scalar_function_exec_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a scalar function during the "stats" phase of query
@@ -10604,7 +10604,7 @@ typedef struct _duckdb_v2_scalar_function_exec_info {
  */
 typedef struct _duckdb_v2_scalar_function_stats_info {
 	void *internal_ptr;
-} * duckdb_v2_scalar_function_stats_info_handle;
+} *duckdb_v2_scalar_function_stats_info_handle;
 
 /* --- Constants for scalar --- */
 
@@ -11341,7 +11341,7 @@ typedef enum DUCKDB_V2_STATEMENT_TYPE {
  */
 typedef struct _duckdb_v2_sql_statement {
 	void *internal_ptr;
-} * duckdb_v2_sql_statement_handle;
+} *duckdb_v2_sql_statement_handle;
 
 /*!
  * An opaque, owned handle to an iterator over the statements of a SQL string, produced by parse_sql. Destroy it via
@@ -11349,7 +11349,7 @@ typedef struct _duckdb_v2_sql_statement {
  */
 typedef struct _duckdb_v2_statement_iterator {
 	void *internal_ptr;
-} * duckdb_v2_statement_iterator_handle;
+} *duckdb_v2_statement_iterator_handle;
 
 /* --- Constants for sql_statement --- */
 
@@ -12249,7 +12249,7 @@ struct duckdb_v2_interval_t {
  */
 typedef struct _duckdb_v2_prepared_statement {
 	void *internal_ptr;
-} * duckdb_v2_prepared_statement_handle;
+} *duckdb_v2_prepared_statement_handle;
 
 /* --- Constants for prepared_statement --- */
 
@@ -12788,7 +12788,7 @@ typedef enum DUCKDB_V2_TABLE_PARTITION_INFO {
  */
 typedef struct _duckdb_v2_table_function {
 	void *internal_ptr;
-} * duckdb_v2_table_function_handle;
+} *duckdb_v2_table_function_handle;
 
 /*!
  * A borrowed opaque handle to the result of a table function's "bind" phase. The "bind" callback receives this handle
@@ -12798,7 +12798,7 @@ typedef struct _duckdb_v2_table_function {
  */
 typedef struct _duckdb_v2_table_function_bind_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_bind_info_handle;
+} *duckdb_v2_table_function_bind_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the global state initialization "init
@@ -12807,7 +12807,7 @@ typedef struct _duckdb_v2_table_function_bind_info {
  */
 typedef struct _duckdb_v2_table_function_init_global_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_init_global_info_handle;
+} *duckdb_v2_table_function_init_global_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the local state initialization "init
@@ -12816,7 +12816,7 @@ typedef struct _duckdb_v2_table_function_init_global_info {
  */
 typedef struct _duckdb_v2_table_function_init_local_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_init_local_info_handle;
+} *duckdb_v2_table_function_init_local_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the execution "exec" phase. The "exec"
@@ -12825,7 +12825,7 @@ typedef struct _duckdb_v2_table_function_init_local_info {
  */
 typedef struct _duckdb_v2_table_function_exec_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_exec_info_handle;
+} *duckdb_v2_table_function_exec_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the "progress" phase. The "progress"
@@ -12833,7 +12833,7 @@ typedef struct _duckdb_v2_table_function_exec_info {
  */
 typedef struct _duckdb_v2_table_function_progress_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_progress_info_handle;
+} *duckdb_v2_table_function_progress_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the "filter pushdown" phase of query
@@ -12842,7 +12842,7 @@ typedef struct _duckdb_v2_table_function_progress_info {
  */
 typedef struct _duckdb_v2_table_function_filter_pushdown_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_filter_pushdown_info_handle;
+} *duckdb_v2_table_function_filter_pushdown_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the "partition data" phase. The engine
@@ -12852,7 +12852,7 @@ typedef struct _duckdb_v2_table_function_filter_pushdown_info {
  */
 typedef struct _duckdb_v2_table_function_partition_data_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_partition_data_info_handle;
+} *duckdb_v2_table_function_partition_data_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the "stats" phase of query
@@ -12861,7 +12861,7 @@ typedef struct _duckdb_v2_table_function_partition_data_info {
  */
 typedef struct _duckdb_v2_table_function_stats_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_stats_info_handle;
+} *duckdb_v2_table_function_stats_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function during the "partitioning" phase of query
@@ -12870,7 +12870,7 @@ typedef struct _duckdb_v2_table_function_stats_info {
  */
 typedef struct _duckdb_v2_table_function_partitioning_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_partitioning_info_handle;
+} *duckdb_v2_table_function_partitioning_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function when a scanning thread claims its next batch
@@ -12879,7 +12879,7 @@ typedef struct _duckdb_v2_table_function_partitioning_info {
  */
 typedef struct _duckdb_v2_table_function_claim_batch_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_claim_batch_info_handle;
+} *duckdb_v2_table_function_claim_batch_info_handle;
 
 /*!
  * A borrowed opaque handle to the arguments supplied to a table function when the engine asks it to describe a bound
@@ -12889,7 +12889,7 @@ typedef struct _duckdb_v2_table_function_claim_batch_info {
  */
 typedef struct _duckdb_v2_table_function_get_bind_info_info {
 	void *internal_ptr;
-} * duckdb_v2_table_function_get_bind_info_info_handle;
+} *duckdb_v2_table_function_get_bind_info_info_handle;
 
 /*!
  * An owned opaque handle to a multi-file table function being built. A multi-file function wraps an already registered
@@ -12902,7 +12902,7 @@ typedef struct _duckdb_v2_table_function_get_bind_info_info {
  */
 typedef struct _duckdb_v2_multi_file_function {
 	void *internal_ptr;
-} * duckdb_v2_multi_file_function_handle;
+} *duckdb_v2_multi_file_function_handle;
 
 /* --- Constants for table --- */
 
@@ -16438,7 +16438,7 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_value_to_string(duckdb_v2_value_handle va
  */
 typedef struct _duckdb_v2_arrow_importer {
 	void *internal_ptr;
-} * duckdb_v2_arrow_importer_handle;
+} *duckdb_v2_arrow_importer_handle;
 
 /*!
  * Converts DuckDB data chunks into Arrow arrays, for one fixed list of columns. Create it with
@@ -16451,7 +16451,7 @@ typedef struct _duckdb_v2_arrow_importer {
  */
 typedef struct _duckdb_v2_arrow_exporter {
 	void *internal_ptr;
-} * duckdb_v2_arrow_exporter_handle;
+} *duckdb_v2_arrow_exporter_handle;
 
 /*!
  * A query result that produces Arrow arrays. Works like a result, which produces data chunks. Create it with
@@ -16464,7 +16464,7 @@ typedef struct _duckdb_v2_arrow_exporter {
  */
 typedef struct _duckdb_v2_arrow_result {
 	void *internal_ptr;
-} * duckdb_v2_arrow_result_handle;
+} *duckdb_v2_arrow_result_handle;
 
 /* --- Constants for arrow --- */
 

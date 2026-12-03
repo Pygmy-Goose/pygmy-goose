@@ -332,9 +332,9 @@ public:
 	    optional_ptr<CatalogEntry>
 	    GetEntry(CatalogEntryRetriever &retriever, const Identifier &schema, const EntryLookupInfo &lookup_info,
 	             OnEntryNotFound if_not_found);
-	[[deprecated("Fold the schema into the EntryLookupInfo and use GetEntry(context, EntryLookupInfo)")]] DUCKDB_API
-	    CatalogEntry &
-	    GetEntry(ClientContext &context, const Identifier &schema, const EntryLookupInfo &lookup_info);
+	[[deprecated("Fold the schema into the EntryLookupInfo and use GetEntry(context, "
+	             "EntryLookupInfo)")]] DUCKDB_API CatalogEntry &
+	GetEntry(ClientContext &context, const Identifier &schema, const EntryLookupInfo &lookup_info);
 	[[deprecated("Fold catalog/schema into the EntryLookupInfo and use GetEntry(context, "
 	             "EntryLookupInfo)")]] DUCKDB_API static optional_ptr<CatalogEntry>
 	GetEntry(ClientContext &context, const Identifier &catalog, const Identifier &schema,

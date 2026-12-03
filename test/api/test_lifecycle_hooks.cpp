@@ -239,7 +239,9 @@ TEST_CASE("Task notifications observe registration separately at start and stop"
 	REQUIRE(registry.GetOrCreate<TaskHookState>("hook", first_counts) == second);
 	registry.Insert("hook", make_shared_ptr<TaskHookState>(first_counts));
 	registry.Remove("missing");
-	{ TaskNotifier task(*con.context); }
+	{
+		TaskNotifier task(*con.context);
+	}
 	REQUIRE(first_counts.starts == 1);
 	REQUIRE(second_counts.starts == 1);
 	REQUIRE(second_counts.stops == 2);
@@ -288,7 +290,9 @@ TEST_CASE("Task hook callbacks can change registration without invalidating disp
 	REQUIRE(second_counts.stops == 1);
 	REQUIRE(second_counts.destroyed == 1);
 	REQUIRE(last_counts.stops == 0);
-	{ TaskNotifier task(*con.context); }
+	{
+		TaskNotifier task(*con.context);
+	}
 	REQUIRE(last_counts.starts == 1);
 	REQUIRE(last_counts.stops == 1);
 }
@@ -313,7 +317,9 @@ TEST_CASE("Task hook dispatch remains usable after exceptions", "[api][task_noti
 	REQUIRE(counts.starts == 2);
 	REQUIRE(counts.stops == 1);
 	state->on_start = nullptr;
-	{ TaskNotifier task(*con.context); }
+	{
+		TaskNotifier task(*con.context);
+	}
 	REQUIRE(counts.starts == 3);
 	REQUIRE(counts.stops == 2);
 }
